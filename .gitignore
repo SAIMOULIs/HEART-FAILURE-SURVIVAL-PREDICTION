@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Trained model artifacts (large files)
+heart_pipeline.pkl
+*.pkl
+*.joblib
+
+# Database
+*.db
+*.sqlite3
+
+# Outputs & logs
+outputs/
+*.log
+*.csv
+
+# Environment variables
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (frontend)
+node_modules/
+frontend/node_modules/
+frontend/build/
+frontend/dist/
+frontend/.env
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
