@@ -46,6 +46,18 @@ HEART/
 
 ---
 
+## 📸 Screenshots & Demo
+
+> **Note for SAIMOULI:** You can replace these placeholder images with actual screenshots of your running project! Just upload the images to your GitHub repository and update the links below.
+
+### 🏥 Clinical Dashboard
+![Clinical Dashboard Placeholder](https://via.placeholder.com/800x400.png?text=Upload+Your+Dashboard+Screenshot+Here)
+
+### 📈 LIME Feature Explanation
+![LIME Explanation Placeholder](https://via.placeholder.com/800x400.png?text=Upload+Your+LIME+Explanation+Screenshot+Here)
+
+---
+
 ## 🚀 Getting Started
 
 ### Prerequisites
@@ -54,8 +66,8 @@ HEART/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/<your-username>/heart-failure-cdss.git
-cd heart-failure-cdss
+git clone https://github.com/SAIMOULIs/HEART-FAILURE-SURVIVAL-PREDICTION.git
+cd HEART-FAILURE-SURVIVAL-PREDICTION
 ```
 
 ### 2. Install Python Dependencies
