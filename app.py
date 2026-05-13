@@ -7,7 +7,8 @@ from typing import List, Optional
 from datetime import datetime
 from fastapi import FastAPI, HTTPException, BackgroundTasks, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import StreamingResponse, FileResponse
 from pydantic import BaseModel, Field
 from src.pipeline import Cleaner, FeatureEngineer
 
@@ -511,6 +512,19 @@ def consistency_check(rec: PatientRecord):
         "pipeline_accuracy": 95.13,
         "pipeline_auc": 0.9719,
     }
+
+# ── Frontend Serving (Single-Service Deployment) ──────────────────
+FRONTEND_DIST = BASE_DIR / "frontend" / "dist"
+if FRONTEND_DIST.exists():
+    app.mount("/assets", StaticFiles(directory=str(FRONTEND_DIST / "assets")), name="assets")
+
+@app.get("/{full_path:path}")
+def serve_frontend(full_path: str):
+    if FRONTEND_DIST.exists():
+        index_path = FRONTEND_DIST / "index.html"
+        if index_path.exists():
+            return FileResponse(str(index_path))
+    raise HTTPException(404, "Frontend not built or path not found")
 
 if __name__ == "__main__":
     import uvicorn

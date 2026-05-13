@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: heart-ai
+    env: python
+    buildCommand: "npm install --prefix frontend && npm run build --prefix frontend && pip install -r requirements.txt"
+    startCommand: "gunicorn app:app -w 4 -k uvicorn.workers.UvicornWorker"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.0
+      - key: NODE_VERSION
+        value: 18.17.0
+    autoDeploy: true

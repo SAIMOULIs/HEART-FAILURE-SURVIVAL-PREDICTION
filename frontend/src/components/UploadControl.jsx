@@ -15,7 +15,12 @@ export default function EngineDashboard() {
      setLogs(["[ENGINE] Attempting connection to FastAPI backend via WebSockets..."]);
      
      // Simulation of WS if backend not reachable instantly
-     const ws = new WebSocket("ws://localhost:8000/api/engine-stream");
+     const getWsUrl = () => {
+         if (import.meta.env.VITE_API_URL) return import.meta.env.VITE_API_URL.replace(/^http/, 'ws') + '/api/engine-stream';
+         if (window.location.hostname === 'localhost' && window.location.port === '5173') return 'ws://localhost:8000/api/engine-stream';
+         return (window.location.protocol === 'https:' ? 'wss:' : 'ws:') + '//' + window.location.host + '/api/engine-stream';
+     };
+     const ws = new WebSocket(getWsUrl());
      ws.onopen = () => {
          setLogs(prev => [...prev, "[WS] Connected to Server."])
      };

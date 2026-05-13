@@ -14,8 +14,7 @@ build/
 .eggs/
 
 # Trained model artifacts (large files)
-heart_pipeline.pkl
-*.pkl
+# *.pkl
 *.joblib
 
 # Database

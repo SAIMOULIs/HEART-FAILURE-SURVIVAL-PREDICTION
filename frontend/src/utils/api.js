@@ -1,5 +1,5 @@
 // src/utils/api.js
-export const API = 'http://localhost:8000';
+export const API = import.meta.env.VITE_API_URL || (window.location.hostname === 'localhost' && window.location.port === '5173' ? 'http://localhost:8000' : '');
 
 export async function callPredict(patient) {
   const r = await fetch(`${API}/predict`, {
